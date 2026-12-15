@@ -1,15 +1,8 @@
 const gameBoard = (()=>{
     const columns = 3
     const rows = 3
-    const board = []
-    for (let i = 0; i < rows; i++) {
-        board.push([]);
-        for (let j = 0; j < columns; j++) {
-            board[i].push(new Cell);
-            
-        }
-        
-    }
+    let board
+
 
     const getBoard =()=>board
     const placeToken =  (player,row,column)=> {
@@ -26,11 +19,25 @@ const gameBoard = (()=>{
             return cell.getValue()===''?cell.getValue():cell.getValue().getToken()}))
         console.log (boardWithTokens)
     }
+    const refreshBoard = () =>{
+        board = []
+
+        for (let i = 0; i < rows; i++) {
+            board.push([]);
+                for (let j = 0; j < columns; j++) {
+                    board[i].push(new Cell);
+            
+                }
+        
+        }
+
+    }
 
     return {
         getBoard,
         placeToken,
-        printBoard
+        printBoard,
+        refreshBoard
     }
 
 

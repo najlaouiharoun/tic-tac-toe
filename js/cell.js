@@ -4,7 +4,7 @@ function Cell() {
     
 }
 
-    Cell.prototype.getValue = function name() {
+    Cell.prototype.getValue = function () {
         return this.value
         
     } 
