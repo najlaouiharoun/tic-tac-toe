@@ -5,17 +5,33 @@ const gameBoard = (()=>{
     for (let i = 0; i < rows; i++) {
         board.push([]);
         for (let j = 0; j < columns; j++) {
-            board[i].push(0);
+            board[i].push(new Cell);
             
         }
         
     }
 
     const getBoard =()=>board
-    const getRows =()=>rows
-    const getColumns =()=>columns
+    const placeToken =  (player,row,column)=> {
+        console.log(board[row][column].getValue())
+        if (board[row][column].getValue() === '') {
+            
+            board[row][column].addToken(player)
+            return true
+        }
+        return false
+    }
+    const printBoard = () =>{
+        const boardWithTokens = board.map((row)=>row.map((cell)=> {            
+            return cell.getValue()===''?cell.getValue():cell.getValue().getToken()}))
+        console.log (boardWithTokens)
+    }
 
-    return {getBoard,getRows,getColumns}
+    return {
+        getBoard,
+        placeToken,
+        printBoard
+    }
 
 
 
