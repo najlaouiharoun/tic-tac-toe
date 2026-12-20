@@ -3,15 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     
-    <title>Document</title>
+    <title>tic-tac-toe</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/displayController.js" defer></script>
     <script src="js/player.js" defer></script>
     <script src="js/cell.js" defer></script>
     <script src="js/gameBoard.js" defer></script>
     <script src="js/gameController.js" defer></script>
+    <script src="js/main.js" defer></script>
+
+
+
 
 </head>
 <body>
-    
+    <header><h1>rock paper scissors!</h1>  
+    <nav>
+        <dialog id="dialog">
+            <form>
+                <div>
+                    <label for="player-name">Player Name</label>
+                    <input type="text" name="player-name" id="playerName">
+                </div>
+                
+                <div>
+                    <label for="player-token">Player Token</label>
+                    <input type="text" name="player-token" id="playerToken">
+                </div>
+                <button class="submit">save new settings</button>
+                <button class="close">close</button>
+
+            </form>
+        </dialog>
+        <div class="settings">
+            <button class="settings-button p1-settings" id="settingsButtonP1" data-position="0"> p1 settings</button>
+            <button class="settings-button p2-settings" id="settingsButtonP2" data-position="1" >p2 settings</button>
+        </div> 
+    </nav>
+    </header>
+
+    <div class="score-board"> 
+        <h3  class="score-display">
+            score: 0 - 0 
+        </h3>
+    </div>
+    <div class="content">
+    <h2>pick a square to check it!</h2>
+    <main class="board">
+
+    </main>
+    </div>
+    <div class="game-history">
+         <h3>
+            game log: player 1 - player 2
+        </h3>
+    </div>
+
 </body>
 </html>

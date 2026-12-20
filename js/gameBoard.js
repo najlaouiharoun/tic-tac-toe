@@ -3,21 +3,17 @@ const gameBoard = (()=>{
     const rows = 3
     let board
 
+    const getColumns =()=>columns
+    const getRows =()=>rows
 
     const getBoard =()=>board
     const placeToken =  (player,row,column)=> {
-        console.log(board[row][column].getValue())
         if (board[row][column].getValue() === '') {
             
             board[row][column].addToken(player)
             return true
         }
         return false
-    }
-    const printBoard = () =>{
-        const boardWithTokens = board.map((row)=>row.map((cell)=> {            
-            return cell.getValue()===''?cell.getValue():cell.getValue().getToken()}))
-        console.log (boardWithTokens)
     }
     const refreshBoard = () =>{
         board = []
@@ -36,8 +32,9 @@ const gameBoard = (()=>{
     return {
         getBoard,
         placeToken,
-        printBoard,
-        refreshBoard
+        refreshBoard,
+        getColumns,
+        getRows,
     }
 
 
